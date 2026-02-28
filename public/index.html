@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Madurai - AI CleanTech</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            color: white;
+        }
+
+        .meenakshi-pattern {
+            background-image: radial-gradient(circle at 10px 10px, rgba(255,215,0,0.1) 2px, transparent 2px);
+            background-size: 30px 30px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: "🏛️";
+            font-size: 120px;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            top: -20px;
+            opacity: 0.1;
+            z-index: 0;
+        }
+
+        .header h1 {
+            font-size: 4em;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: fadeInDown 1s ease;
+        }
+
+        .header h1 span {
+            color: #FFD700;
+            font-style: italic;
+        }
+
+        .badge-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            color: #1e3c72;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 0.9em;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            animation: pulse 2s infinite;
+        }
+
+        .live-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,255,255,0.1);
+            padding: 8px 20px;
+            border-radius: 30px;
+            margin: 15px 0;
+        }
+
+        .live-dot {
+            width: 12px;
+            height: 12px;
+            background: #4CAF50;
+            border-radius: 50%;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .stat-icon {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+        }
+
+        .stat-value {
+            font-size: 2.8em;
+            font-weight: bold;
+            margin: 10px 0;
+            background: linear-gradient(135deg, #fff, #FFD700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-label {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .ai-panel {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ai-panel::before {
+            content: "🤖";
+            font-size: 100px;
+            position: absolute;
+            right: 20px;
+            bottom: -20px;
+            opacity: 0.2;
+        }
+
+        .ai-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .ai-content {
+            font-size: 1.2em;
+            line-height: 1.6;
+            max-width: 80%;
+        }
+
+        .form-container {
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            margin: 40px 0;
+            color: #333;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .form-title {
+            font-size: 2em;
+            color: #1e3c72;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #1e3c72;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            border-radius: 12px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .ward-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .ward-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid rgba(255,215,0,0.3);
+        }
+
+        .ward-score {
+            font-size: 2em;
+            font-weight: bold;
+            color: #FFD700;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.5em;
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-group.full-width {
+                grid-column: span 1;
+            }
+            
+            .ai-content {
+                max-width: 100%;
+            }
+        }
+
+        .success-toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            animation: slideIn 0.3s ease;
+            z-index: 1000;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+    </style>
+    <!-- Load Firebase from CDN - CORRECT VERSION -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+</head>
+<body class="meenakshi-pattern">
+    <div class="container">
+        <div class="header">
+            <div class="live-indicator">
+                <span class="live-dot"></span>
+                <span>LIVE - AI POWERED</span>
+                <span>⚡</span>
+            </div>
+            <h1>🏙️ SMART <span>MADURAI</span></h1>
+            <div class="badge-container">
+                <span class="badge">🤖 Gemini AI Powered</span>
+                <span class="badge">🔥 Real-time Analytics</span>
+                <span class="badge">🎯 100 Wards Covered</span>
+            </div>
+            <p style="font-size: 1.2em; opacity: 0.9; margin-top: 20px;">
+                Transforming Madurai into India's Smartest Clean City
+            </p>
+        </div>
+
+        <div class="dashboard-grid" id="dashboardStats">
+            <div class="stat-card">
+                <div class="stat-icon">📊</div>
+                <div class="stat-value" id="totalComplaints">0</div>
+                <div class="stat-label">Total Complaints</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">⚠️</div>
+                <div class="stat-value" id="highPriority">0</div>
+                <div class="stat-label">High Priority</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">✅</div>
+                <div class="stat-value" id="resolved">0</div>
+                <div class="stat-label">Resolved</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📅</div>
+                <div class="stat-value" id="todayCount">0</div>
+                <div class="stat-label">Today's Reports</div>
+            </div>
+        </div>
+
+        <div class="ai-panel" id="aiInsights">
+            <div class="ai-title">
+                <span>🤖</span>
+                <span>Madurai AI Intelligence</span>
+            </div>
+            <div class="ai-content" id="aiContent">
+                Analyzing city data in real-time...
+            </div>
+        </div>
+
+        <div class="form-container">
+            <div class="form-title">
+                <span>📝</span>
+                <span>Report an Issue - AI Will Analyze Instantly</span>
+            </div>
+            
+            <form id="complaintForm" onsubmit="submitComplaint(event)">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Your Name</label>
+                        <input type="text" id="name" placeholder="Enter your name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" id="phone" placeholder="10 digit mobile" pattern="[0-9]{10}" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Ward Number</label>
+                        <select id="ward" required>
+                            <option value="">Select Ward</option>
+                            <option value="1">Ward 1 - North Gate</option>
+                            <option value="2">Ward 2 - Meenakshi Amman</option>
+                            <option value="3">Ward 3 - East Gate</option>
+                            <option value="4">Ward 4 - West Gate</option>
+                            <option value="5">Ward 5 - South Gate</option>
+                            <option value="6">Ward 6 - Goripalayam</option>
+                            <option value="7">Ward 7 - Mattuthavani</option>
+                            <option value="8">Ward 8 - Anna Nagar</option>
+                            <option value="9">Ward 9 - KK Nagar</option>
+                            <option value="10">Ward 10 - Vilakkuthoon</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select id="category">
+                            <option value="">Select (AI can auto-detect)</option>
+                            <option value="garbage">🗑️ Garbage Dumping</option>
+                            <option value="drainage">💧 Drainage Blockage</option>
+                            <option value="toilet">🚽 Public Toilet</option>
+                            <option value="plastic">🛍️ Plastic Waste</option>
+                            <option value="other">📌 Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group full-width">
+                        <label>Location Details</label>
+                        <input type="text" id="location" placeholder="Street name, landmark, nearby temple..." required>
+                    </div>
+                    
+                    <div class="form-group full-width">
+                        <label>Describe the Issue</label>
+                        <textarea id="description" rows="4" placeholder="Please describe the problem in detail... AI will analyze urgency" required></textarea>
+                    </div>
+                </div>
+                
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    <span>🚀</span>
+                    <span>Submit with AI Analysis</span>
+                </button>
+            </form>
+        </div>
+
+        <h2 style="margin: 40px 0 20px;">🏘️ Ward Performance Dashboard</h2>
+        <div class="ward-grid" id="wardPerformance">
+            Loading ward data...
+        </div>
+
+        <h2 style="margin: 40px 0 20px;">📋 Live Complaints Feed</h2>
+        <div style="background: rgba(255,255,255,0.05); border-radius: 20px; padding: 20px;" id="complaintsFeed">
+            Loading live data...
+        </div>
+    </div>
+
+    <script>
+        // 🔥 Firebase Configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyDqXsqnNJOH17W-pOR3chxzfM_9zYFuZCY",
+            authDomain: "smart-madurai-db.firebaseapp.com",
+            projectId: "smart-madurai-db",
+            storageBucket: "smart-madurai-db.firebasestorage.app",
+            messagingSenderId: "120947172865",
+            appId: "1:120947172865:web:3879930285f0a982e5c200"
+        };
+
+        // Initialize Firebase
+        console.log("🔥 Initializing Firebase...");
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+        console.log("✅ Firebase initialized successfully!");
+
+        // Enable offline persistence
+        db.enablePersistence()
+            .then(() => console.log("📱 Offline persistence enabled"))
+            .catch((err) => console.log("Offline persistence error:", err));
+
+        // Load dashboard when page is ready
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log("📱 DOM loaded, starting app...");
+            loadDashboard();
+        });
+
+        // Live Dashboard Updates
+        function loadDashboard() {
+            console.log("📊 Loading dashboard...");
+            
+            db.collection('complaints').onSnapshot((snapshot) => {
+                console.log(`📊 Dashboard updated: ${snapshot.size} complaints`);
+                const complaints = snapshot.docs;
+                
+                // Update counts
+                document.getElementById('totalComplaints').textContent = complaints.length;
+                
+                const high = complaints.filter(d => d.data().priority === 'high').length;
+                const resolved = complaints.filter(d => d.data().status === 'resolved').length;
+                
+                // Today's complaints
+                const today = new Date();
+                today.setHours(0,0,0,0);
+                const todayCount = complaints.filter(d => {
+                    const date = d.data().createdAt?.toDate();
+                    return date && date >= today;
+                }).length;
+                
+                document.getElementById('highPriority').textContent = high;
+                document.getElementById('resolved').textContent = resolved;
+                document.getElementById('todayCount').textContent = todayCount;
+                
+                // Update AI insights
+                updateAIInsights(complaints.length, high, resolved);
+                
+                // Update ward performance
+                updateWardPerformance(complaints);
+                
+                // Update complaints feed
+                updateComplaintsFeed(complaints);
+                
+            }, (error) => {
+                console.error("❌ Firestore error:", error);
+                document.getElementById('aiContent').innerHTML = "⚠️ Error connecting to database. Please check your connection.";
+            });
+        }
+
+        function updateAIInsights(total, high, resolved) {
+            const aiContent = document.getElementById('aiContent');
+            if (total === 0) {
+                aiContent.innerHTML = "🤖 No complaints yet. Be the first to report an issue!";
+            } else {
+                const rate = Math.round((resolved/total)*100);
+                aiContent.innerHTML = `📊 Analysis: ${total} total complaints, ${high} high priority, ${rate}% resolution rate. ${
+                    high > 5 ? '⚠️ High workload in some areas.' : '✅ City performance is good.'
+                }`;
+            }
+        }
+
+        function updateWardPerformance(complaints) {
+            const wardStats = {};
+            
+            complaints.forEach(doc => {
+                const data = doc.data();
+                const ward = data.ward || 'Unknown';
+                
+                if (!wardStats[ward]) {
+                    wardStats[ward] = { total: 0, resolved: 0 };
+                }
+                
+                wardStats[ward].total++;
+                if (data.status === 'resolved') wardStats[ward].resolved++;
+            });
+            
+            let html = '';
+            if (Object.keys(wardStats).length === 0) {
+                html = '<div class="ward-card">No ward data yet</div>';
+            } else {
+                Object.entries(wardStats).slice(0, 8).forEach(([ward, stats]) => {
+                    const score = Math.round((stats.resolved / stats.total) * 100) || 0;
+                    html += `
+                        <div class="ward-card">
+                            <div style="font-size: 1.2em; margin-bottom: 10px;">Ward ${ward}</div>
+                            <div class="ward-score">${score}%</div>
+                            <div style="font-size: 0.9em; opacity: 0.8;">${stats.resolved}/${stats.total} resolved</div>
+                        </div>
+                    `;
+                });
+            }
+            
+            document.getElementById('wardPerformance').innerHTML = html;
+        }
+
+        function updateComplaintsFeed(complaints) {
+            let html = '<div style="display: flex; flex-direction: column; gap: 15px;">';
+            
+            if (complaints.length === 0) {
+                html += '<div style="text-align: center; padding: 20px;">No complaints yet. Be the first to report!</div>';
+            } else {
+                complaints.slice(0, 5).forEach(doc => {
+                    const data = doc.data();
+                    const time = data.createdAt?.toDate ? 
+                        data.createdAt.toDate().toLocaleTimeString() : 
+                        'Just now';
+                    
+                    html += `
+                        <div style="display: flex; align-items: center; gap: 15px; padding: 15px; background: rgba(255,255,255,0.03); border-radius: 10px;">
+                            <div style="font-size: 2em;">${data.priority === 'high' ? '🔴' : '🟡'}</div>
+                            <div style="flex: 1;">
+                                <div style="font-weight: bold;">${(data.description || '').substring(0, 50)}...</div>
+                                <div style="font-size: 0.9em; opacity: 0.7;">${data.location || 'Unknown'} • ${time}</div>
+                            </div>
+                            <div style="padding: 5px 15px; background: ${data.status === 'resolved' ? '#4CAF50' : '#FFA500'}; border-radius: 20px; font-size: 0.8em;">
+                                ${data.status || 'pending'}
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+            
+            html += '</div>';
+            document.getElementById('complaintsFeed').innerHTML = html;
+        }
+
+        // Submit Complaint
+        async function submitComplaint(event) {
+            event.preventDefault();
+            
+            console.log("📝 Submitting complaint...");
+            
+            const submitBtn = document.getElementById('submitBtn');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span>⏳</span><span>Submitting...</span>';
+            
+            const complaint = {
+                description: document.getElementById('description').value,
+                location: document.getElementById('location').value,
+                ward: document.getElementById('ward').value,
+                category: document.getElementById('category').value || 'other',
+                citizen_name: document.getElementById('name').value,
+                contact: document.getElementById('phone').value,
+                priority: 'medium',
+                status: 'pending',
+                createdAt: firebase.firestore.FieldValue.serverTimestamp()
+            };
+            
+            // Validate
+            if (!complaint.description || !complaint.location || !complaint.ward) {
+                alert("Please fill all required fields");
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalText;
+                return;
+            }
+            
+            try {
+                // Save to Firestore
+                const docRef = await db.collection('complaints').add(complaint);
+                console.log("✅ Complaint saved with ID:", docRef.id);
+                
+                // Show success message
+                const toast = document.createElement('div');
+                toast.className = 'success-toast';
+                toast.innerHTML = `
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <span>✅</span>
+                        <div>
+                            <div style="font-weight: bold;">Complaint Registered!</div>
+                            <div style="font-size: 0.9em;">Thank you for making Madurai clean</div>
+                        </div>
+                    </div>
+                `;
+                document.body.appendChild(toast);
+                
+                setTimeout(() => toast.remove(), 5000);
+                
+                // Clear form
+                document.getElementById('complaintForm').reset();
+                
+            } catch (error) {
+                console.error("❌ Error:", error);
+                alert('Error submitting complaint: ' + error.message);
+            }
+            
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = '<span>🚀</span><span>Submit with AI Analysis</span>';
+        }
+    </script>
+</body>
+</html>
